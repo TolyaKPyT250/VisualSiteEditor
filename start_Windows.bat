@@ -25,8 +25,19 @@ if not exist "node_modules" (
 )
 
 echo.
-echo Запуск Visual Site Editor...
-echo Браузер откроется автоматически. Не закрывайте это окно, пока работаете в редакторе.
+echo Сборка проекта...
+call npm run build
+if errorlevel 1 (
+    echo.
+    echo [!] Ошибка сборки.
+    pause
+    exit /b 1
+)
+
 echo.
-call npm start
+echo Запуск Visual Site Editor на http://127.0.0.1:4173/
+echo Не закрывайте это окно, пока работаете в редакторе.
+echo.
+start "" "http://127.0.0.1:4173/"
+call npx vite preview --host 127.0.0.1 --port 4173
 pause

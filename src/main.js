@@ -2,6 +2,14 @@ import grapesjs from 'grapesjs';
 import JSZip from 'jszip';
 import 'grapesjs/dist/css/grapes.min.css';
 import './style.css';
+import iconSection from './images/section.png';
+import iconText from './images/text.png';
+import iconHeader from './images/header.png';
+import iconImage from './images/image.png';
+import iconUrl from './images/url.png';
+import iconButton from "./images/button.png";
+import icon2Col from './images/2column.png';
+import iconList from './images/list.png';
 
 const $ = (id) => document.getElementById(id);
 let projectFiles = new Map();
@@ -230,14 +238,14 @@ function initEditor() {
     storageManager: false, noticeOnUnload: false,
     selectorManager: { componentFirst: true },
     blockManager: { appendTo: '#blocks', blocks: [
-      {id:'section',label:'Секция',category:'Основное',content:'<section style="padding:40px 24px"><h2>Новый раздел</h2><p>Добавьте сюда текст.</p></section>'},
-      {id:'text',label:'Текст',category:'Основное',content:'<p>Новый текст</p>'},
-      {id:'heading',label:'Заголовок',category:'Основное',content:'<h2>Новый заголовок</h2>'},
-      {id:'image',label:'Изображение',category:'Основное',content:'<img src="https://placehold.co/600x350" alt="Изображение" style="max-width:100%">'},
-      {id:'link',label:'Ссылка',category:'Основное',content:'<a href="#">Текст ссылки</a>'},
-      {id:'button',label:'Кнопка',category:'Основное',content:'<a href="#" style="display:inline-block;padding:12px 20px;background:#5367e8;color:white;border-radius:6px;text-decoration:none">Кнопка</a>'},
-      {id:'columns',label:'2 колонки',category:'Макет',content:'<div style="display:flex;gap:20px;flex-wrap:wrap"><div style="flex:1;min-width:180px;padding:20px;background:#f1f3f8">Колонка 1</div><div style="flex:1;min-width:180px;padding:20px;background:#f1f3f8">Колонка 2</div></div>'},
-      {id:'list',label:'Список',category:'Основное',content:'<ul><li>Первый пункт</li><li>Второй пункт</li><li>Третий пункт</li></ul>'}
+      {id:'section', label:'Секция', category:'Основное', media:`<img class="block-ic" src="${iconSection}" alt="">`, content:'<section style="padding:40px 24px"><h2>Новый раздел</h2><p>Добавьте сюда текст.</p></section>'},
+      {id:'text', label:'Текст', category:'Основное', media:`<img class="block-ic" src="${iconText}" alt="">`, content:'<p>Новый текст</p>'},
+      {id:'heading', label:'Заголовок', category:'Основное', media:`<img class="block-ic" src="${iconHeader}" alt="">`, content:'<h2>Новый заголовок</h2>'},
+      {id:'image', label:'Изображение', category:'Основное', media:`<img class="block-ic" src="${iconImage}" alt="">`, content:'<img src="https://placehold.co/600x350" alt="Изображение" style="max-width:100%">'},
+      {id:'link', label:'Ссылка', category:'Основное', media:`<img class="block-ic" src="${iconUrl}" alt="">`, content:'<a href="#">Текст ссылки</a>'},
+      {id:'button', label:'Кнопка', category:'Основное', media:`<img class="block-ic" src="${iconButton}" alt="">`, content:'<a href="#" style="display:inline-block;padding:12px 20px;background:#5367e8;color:white;border-radius:6px;text-decoration:none">Кнопка</a>'},
+      {id:'columns', label:'2 колонки', category:'Макет', media:`<img class="block-ic" src="${icon2Col}" alt="">`, content:'<div style="display:flex;gap:20px;flex-wrap:wrap"><div style="flex:1;min-width:180px;padding:20px;background:#f1f3f8">Колонка 1</div><div style="flex:1;min-width:180px;padding:20px;background:#f1f3f8">Колонка 2</div></div>'},
+      {id:'list', label:'Список', category:'Основное', media:`<img class="block-ic" src="${iconList}" alt="">`, content:'<ul><li>Первый пункт</li><li>Второй пункт</li><li>Третий пункт</li></ul>'}
     ]},
     layerManager: { appendTo:'#layers' },
     styleManager: { appendTo:'#styleManager', sectors:[

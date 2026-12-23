@@ -8,16 +8,23 @@
 <body>
   <div id="app">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">V</span><div><b>Visual Editor</b><small>Редактор сайтов</small></div></div>
+      <div class="brand">
+        <span class="brand-mark">V</span>
+        <div><b>Visual Editor</b><small>Редактор сайтов</small></div>
+      </div>
       <div class="actions">
         <label class="file-button" for="zipInput">Открыть ZIP</label>
         <input id="zipInput" type="file" accept=".zip" hidden />
-        <button id="libraryBtn" class="secondary">Изображения</button>
+        <button id="libraryBtn" class="secondary">
+          <img class="ic-img" src="/src/images/image.png" alt="" />
+          <span>Изображения</span>
+        </button>
         <button id="newBtn" class="secondary">Новый проект</button>
         <button id="previewBtn" class="secondary">Предпросмотр</button>
         <button id="exportBtn" class="primary">Экспорт ZIP ↓</button>
       </div>
     </header>
+
     <main class="workspace">
       <aside class="left-panel">
         <div class="panel-heading">ЭЛЕМЕНТЫ</div>
@@ -26,6 +33,7 @@
         <div id="layers"></div>
         <div class="hint">Перетаскивайте элементы на страницу. Выберите элемент, чтобы изменить его свойства.</div>
       </aside>
+
       <section class="canvas-area">
         <div class="canvas-toolbar">
           <span id="projectName">Новый проект</span>
@@ -33,18 +41,76 @@
         </div>
         <div id="editor"></div>
       </section>
+
       <aside class="right-panel">
-        <div class="tabs"><button class="tab active" data-tab="text">Текст</button><button class="tab" data-tab="styles">Стили</button><button class="tab" data-tab="traits">Настройки</button><button class="tab" data-tab="code">Код</button></div>
-        <div id="textPanel" class="right-content"><div id="textEmpty" class="panel-empty">Выберите текстовый элемент на странице, чтобы изменить его содержимое.</div><div id="textControls" class="text-controls hidden"><label class="field-label" for="textValue">Содержимое текста</label><textarea id="textValue" rows="7" placeholder="Введите текст..."></textarea><label class="field-label" for="textSize">Размер шрифта</label><input id="textSize" type="text" placeholder="Например, 18px"><label class="field-label" for="textColor">Цвет текста</label><input id="textColor" type="color" value="#202633"><label class="field-label" for="textAlign">Выравнивание</label><select id="textAlign"><option value="left">По левому краю</option><option value="center">По центру</option><option value="right">По правому краю</option><option value="justify">По ширине</option></select><label class="check-line"><input id="textBold" type="checkbox"> Жирный текст</label></div></div>
-        <div id="styleManager" class="right-content hidden"></div><div id="traitManager" class="right-content hidden"></div>
-        <div id="codePanel" class="right-content hidden"><div class="code-toolbar"><button class="code-mode active" data-code-mode="html">HTML</button><button class="code-mode" data-code-mode="css">CSS</button><button class="code-mode" data-code-mode="js">JS</button></div><textarea id="codeHtml" class="code-editor" spellcheck="false"></textarea><textarea id="codeCss" class="code-editor hidden" spellcheck="false"></textarea><textarea id="codeJs" class="code-editor hidden" spellcheck="false"></textarea><button id="applyCodeBtn" class="primary code-apply">Применить код</button><button id="refreshCodeBtn" class="secondary code-refresh">Обновить из страницы</button><p class="code-help">HTML и CSS применяются к рабочей области. JavaScript сохраняется в экспортируемом проекте.</p></div>
+        <div class="tabs">
+          <button class="tab active" data-tab="text">
+            <img class="ic-img" src="/src/images/text.png" alt="" />
+            <span>Текст</span>
+          </button>
+          <button class="tab" data-tab="styles">Стили</button>
+          <button class="tab" data-tab="traits">Настройки</button>
+          <button class="tab" data-tab="code">
+            <img class="ic-img" src="/src/images/code_panel.png" alt="" />
+            <span>Код</span>
+          </button>
+        </div>
+
+        <div id="textPanel" class="right-content">
+          <div id="textEmpty" class="panel-empty">Выберите текстовый элемент на странице, чтобы изменить его содержимое.</div>
+          <div id="textControls" class="text-controls hidden">
+            <label class="field-label" for="textValue">Содержимое текста</label>
+            <textarea id="textValue" rows="7" placeholder="Введите текст..."></textarea>
+            <label class="field-label" for="textSize">Размер шрифта</label>
+            <input id="textSize" type="text" placeholder="Например, 18px">
+            <label class="field-label" for="textColor">Цвет текста</label>
+            <input id="textColor" type="color" value="#202633">
+            <label class="field-label" for="textAlign">Выравнивание</label>
+            <select id="textAlign">
+              <option value="left">По левому краю</option>
+              <option value="center">По центру</option>
+              <option value="right">По правому краю</option>
+              <option value="justify">По ширине</option>
+            </select>
+            <label class="check-line"><input id="textBold" type="checkbox"> Жирный текст</label>
+          </div>
+        </div>
+
+        <div id="styleManager" class="right-content hidden"></div>
+        <div id="traitManager" class="right-content hidden"></div>
+
+        <div id="codePanel" class="right-content hidden">
+          <div class="code-toolbar">
+            <button class="code-mode active" data-code-mode="html">HTML</button>
+            <button class="code-mode" data-code-mode="css">CSS</button>
+            <button class="code-mode" data-code-mode="js">JS</button>
+          </div>
+          <textarea id="codeHtml" class="code-editor" spellcheck="false"></textarea>
+          <textarea id="codeCss" class="code-editor hidden" spellcheck="false"></textarea>
+          <textarea id="codeJs" class="code-editor hidden" spellcheck="false"></textarea>
+          <button id="applyCodeBtn" class="primary code-apply">Применить код</button>
+          <button id="refreshCodeBtn" class="secondary code-refresh">Обновить из страницы</button>
+          <p class="code-help">HTML и CSS применяются к рабочей области. JavaScript сохраняется в экспортируемом проекте.</p>
+        </div>
       </aside>
     </main>
+
     <div id="status" class="status">Готово к работе</div>
+
     <div id="imageModal" class="modal hidden">
       <div class="modal-card">
-        <div class="modal-head"><div><b>Библиотека изображений</b><small>Выберите картинку или загрузите новую</small></div><button id="closeLibrary" class="secondary">Закрыть</button></div>
-        <div class="library-actions"><label class="file-button primary" for="imageInput">＋ Загрузить изображение</label><input id="imageInput" type="file" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp" multiple hidden><span id="imageCount">0 изображений</span></div>
+        <div class="modal-head">
+          <div><b>Библиотека изображений</b><small>Выберите картинку или загрузите новую</small></div>
+          <button id="closeLibrary" class="secondary">Закрыть</button>
+        </div>
+        <div class="library-actions">
+          <label class="file-button primary" for="imageInput">
+            <img class="ic-img" src="/src/images/image.png" alt="" />
+            <span>＋ Загрузить изображение</span>
+          </label>
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp" multiple hidden>
+          <span id="imageCount">0 изображений</span>
+        </div>
         <div id="imageGrid" class="image-grid"></div>
         <p class="library-tip">Поддерживаются PNG, JPG, GIF, SVG и WebP. Изображения добавляются в ZIP при экспорте.</p>
       </div>
