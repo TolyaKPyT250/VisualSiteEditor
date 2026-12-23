@@ -1,0 +1,39 @@
+# Зависимости
+node_modules/
+
+# Сборка и кэш
+dist/
+.vite/
+*.tsbuildinfo
+
+# Логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Переменные окружения
+.env
+.env.*
+!.env.example
+
+# Файлы ОС
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Файлы редакторов / IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Экспортированные проекты (если храните локально)
+*.zip
+!/start.bat
+!/start.command
+!/start.sh
