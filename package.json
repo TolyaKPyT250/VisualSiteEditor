@@ -1,0 +1,19 @@
+{
+  "name": "visual-site-editor",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview --open"
+  },
+  "dependencies": {
+    "grapesjs": "^0.22.12",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.5"
+  }
+}
