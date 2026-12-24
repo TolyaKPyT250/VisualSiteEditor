@@ -183,10 +183,19 @@ function addUploadedImages(files) {
 
 let selectedComponent = null;
 function textOf(component) {
-  const content = component?.get('content');
-  if (typeof content === 'string' && content.trim()) return content;
+  // Read the rendered element first: GrapesJS stores most element text
+  // as child text components, not in the parent's "content" property.
   const el = component?.getEl?.();
-  return el ? (el.innerText || el.textContent || '') : '';
+  if (el) return (el.innerText || el.textContent || '');
+  const content = component?.get('content');
+  return typeof content === 'string' ? content : '';
+}
+function escapeTextForHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\r?\n/g, '<br>');
 }
 function refreshTextPanel(component) {
   selectedComponent = component || null;
@@ -206,9 +215,10 @@ function refreshTextPanel(component) {
 function applyTextValue() {
   if (!selectedComponent) return;
   const value = $('textValue').value;
-  selectedComponent.set('content', value);
-  const el = selectedComponent.getEl?.();
-  if (el && selectedComponent.components?.().length === 0) el.textContent = value;
+  // Update GrapesJS' child component collection. Changing only the
+  // parent's "content" attribute does not reliably update elements such
+  // as p, h1, div and can be overwritten by the next canvas render.
+  selectedComponent.components(escapeTextForHtml(value));
   setStatus('Текст обновлён.');
 }
 function applyTextStyle() {
